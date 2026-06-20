@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abdullah Amer — Software Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink: #11161F;
+    --ink-2: #1B2230;
+    --paper: #F6F3EC;
+    --paper-2: #EBE5D8;
+    --ink-text: #1C212A;
+    --paper-text: #F2EFE9;
+    --muted: #8C93A3;
+    --muted-2: #6E7280;
+    --gold: #C99A4B;
+    --gold-soft: rgba(201,154,75,0.16);
+    --steel: #5C84A6;
+    --steel-soft: rgba(92,132,166,0.16);
+    --line: rgba(255,255,255,0.09);
+    --line-paper: rgba(28,33,42,0.12);
+    --font-display: 'Fraunces', serif;
+    --font-body: 'Inter', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  body{
+    margin:0;
+    background: var(--ink);
+    color: var(--paper-text);
+    font-family: var(--font-body);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  img,svg{ display:block; max-width:100%; }
+  a{ color: inherit; text-decoration: none; }
+  ul{ margin:0; padding:0; list-style:none; }
+  h1,h2,h3{ margin:0; font-family: var(--font-display); font-weight:600; }
+
+  .wrap{ max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; }
+
+  /* ---------- nav ---------- */
+  nav{
+    position: fixed; top:0; left:0; right:0; z-index: 50;
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 1.1rem 1.5rem;
+    transition: background .35s ease, border-color .35s ease, backdrop-filter .35s ease;
+    border-bottom: 1px solid transparent;
+  }
+  nav.scrolled{
+    background: rgba(17,22,31,0.85);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .brand{ display:flex; align-items:center; gap:.6rem; font-family: var(--font-mono); font-size:.82rem; letter-spacing:.04em; color: var(--paper-text); }
+  .brand-mark{ width:18px; height:14px; flex-shrink:0; }
+  .nav-links{ display:flex; gap:1.8rem; align-items:center; font-family: var(--font-mono); font-size:.78rem; letter-spacing:.04em; }
+  .nav-links a{ color: var(--muted); transition: color .2s ease; }
+  .nav-links a:hover, .nav-links a:focus-visible{ color: var(--gold); }
+  .nav-cta{
+    border:1px solid var(--line); padding:.45rem .9rem; border-radius:100px;
+    color: var(--paper-text) !important; transition: border-color .2s ease, color .2s ease;
+  }
+  .nav-cta:hover{ border-color: var(--gold); color: var(--gold) !important; }
+  .nav-toggle{ display:none; }
+
+  /* ---------- hero ---------- */
+  .hero{
+    min-height: 100vh;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; padding: 7rem 1.5rem 4rem;
+    position: relative;
+  }
+  .eyebrow{
+    font-family: var(--font-mono); font-size:.78rem; letter-spacing:.14em;
+    text-transform: uppercase; color: var(--gold); margin-bottom: 1.1rem;
+  }
+  .hero h1{
+    font-size: clamp(2.6rem, 8vw, 5.4rem);
+    line-height: 1.02;
+    color: var(--paper-text);
+    max-width: 16ch;
+  }
+  .hero .tagline{
+    margin-top: 1.4rem;
+    font-size: clamp(1.05rem, 2.2vw, 1.3rem);
+    color: var(--muted);
+    max-width: 38ch;
+    font-weight: 400;
+  }
+  .hero-actions{
+    display:flex; gap: 1rem; margin-top: 2.3rem; flex-wrap: wrap; justify-content:center;
+  }
+  .btn-primary{
+    background: var(--gold); color: var(--ink); font-family: var(--font-mono);
+    font-size:.85rem; padding: .85rem 1.5rem; border-radius: 100px; font-weight: 600;
+    letter-spacing:.02em; transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .btn-primary:hover{ transform: translateY(-2px); box-shadow: 0 10px 24px -8px rgba(201,154,75,0.55); }
+  .btn-ghost{
+    border:1px solid var(--line); color: var(--paper-text); font-family: var(--font-mono);
+    font-size:.85rem; padding: .85rem 1.5rem; border-radius: 100px; transition: border-color .2s ease, color .2s ease;
+  }
+  .btn-ghost:hover{ border-color: var(--steel); color: var(--steel); }
+
+  .merge-graph{ width: 100%; max-width: 480px; margin: 3.2rem auto 0; }
+  .merge-graph path{
+    fill:none; stroke-width: 2;
+    stroke-dasharray: 600; stroke-dashoffset: 600;
+    animation: draw 1.6s ease forwards .3s;
+  }
+  .merge-graph .p-steel{ stroke: var(--steel); }
+  .merge-graph .p-gold{ stroke: var(--gold); }
+  .merge-graph .p-trunk{ stroke: var(--muted); stroke-dasharray: 80; stroke-dashoffset: 80; animation: draw 1s ease forwards 1.7s; }
+  @keyframes draw{ to{ stroke-dashoffset: 0; } }
+  .merge-graph circle{ opacity:0; animation: pop .4s ease forwards; }
+  .merge-graph .c-steel{ animation-delay: .2s; }
+  .merge-graph .c-gold{ animation-delay: .2s; }
+  .merge-graph .c-merge{ animation-delay: 1.9s; }
+  @keyframes pop{ from{ opacity:0; transform: scale(0); } to{ opacity:1; transform: scale(1); } }
+  .merge-graph text{ font-family: var(--font-mono); font-size: 11px; letter-spacing: .04em; }
+
+  .coords{
+    margin-top: 1.6rem; display:flex; gap:1rem; flex-wrap:wrap; justify-content:center;
+    font-family: var(--font-mono); font-size:.72rem; color: var(--muted-2); letter-spacing:.02em;
+  }
+  .coords .dot-steel, .coords .dot-gold{ width:6px; height:6px; border-radius:50%; display:inline-block; margin-right:.4rem; }
+  .coords .dot-steel{ background: var(--steel); }
+  .coords .dot-gold{ background: var(--gold); }
+
+  /* ---------- sections ---------- */
+  section{ padding: 6.5rem 0; }
+  .section-head{ max-width: 640px; margin-bottom: 3rem; }
+  .section-head .eyebrow{ margin-bottom: .8rem; }
+  .section-head h2{ font-size: clamp(1.9rem, 4vw, 2.7rem); color: var(--paper-text); }
+  .section-head p{ margin-top: .9rem; color: var(--muted); font-size: 1.02rem; max-width: 52ch; }
+
+  /* about / bio */
+  .bio{ padding-top: 0; padding-bottom: 2rem; }
+  .bio .wrap{ max-width: 720px; }
+  .bio p{ font-size: clamp(1.1rem, 2vw, 1.35rem); line-height: 1.65; color: #D7DAE2; font-weight: 400; }
+  .bio p em{ color: var(--gold); font-style: italic; }
+
+  /* ---------- work / timeline ---------- */
+  .timeline{ position: relative; }
+  .timeline::before{
+    content:""; position:absolute; left: 11px; top: 10px; bottom: 10px; width:1px;
+    background: var(--line);
+  }
+  .project-item{
+    position: relative; display:grid; grid-template-columns: 24px 1fr; gap: 1.6rem;
+    margin-bottom: 2.6rem;
+    opacity: 0; transform: translateY(18px);
+    transition: opacity .6s ease, transform .6s ease;
+  }
+  .project-item.in-view{ opacity:1; transform: translateY(0); }
+  .project-item:last-child{ margin-bottom: 0; }
+  .node{
+    width: 23px; height: 23px; border-radius:50%;
+    border: 2px solid var(--gold); background: var(--ink);
+    margin-top: .2rem;
+  }
+  .card{
+    background: var(--paper); color: var(--ink-text); border-radius: 14px;
+    padding: 1.8rem 1.9rem; box-shadow: 0 1px 0 var(--line-paper);
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+  .card:hover{ transform: translateY(-3px); box-shadow: 0 16px 32px -16px rgba(0,0,0,0.45); }
+  .tags{ display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom: 1rem; }
+  .tag{
+    font-family: var(--font-mono); font-size:.7rem; letter-spacing:.03em;
+    padding: .3rem .65rem; border-radius: 100px; background: var(--gold-soft);
+    color: #8A6422; border: 1px solid rgba(201,154,75,0.3);
+  }
+  .tag.steel{ background: var(--steel-soft); color: #355A78; border-color: rgba(92,132,166,0.32); }
+  .card h3{ font-size: 1.4rem; color: var(--ink-text); margin-bottom: .9rem; }
+  .card ul li{
+    position: relative; padding-left: 1.1rem; margin-bottom: .55rem;
+    color: #424A58; font-size: .96rem; line-height: 1.5;
+  }
+  .card ul li:last-child{ margin-bottom:0; }
+  .card ul li::before{
+    content:""; position:absolute; left:0; top:.55em; width:5px; height:5px;
+    border-radius:50%; background: var(--gold);
+  }
+  .more-link{
+    margin-top: 2.6rem; display:inline-flex; align-items:center; gap:.4rem;
+    font-family: var(--font-mono); font-size:.85rem; color: var(--muted);
+    transition: color .2s ease, gap .2s ease;
+  }
+  .more-link:hover{ color: var(--gold); gap:.65rem; }
+
+  /* ---------- stack ---------- */
+  .stack-grid{ display:grid; grid-template-columns: repeat(4, 1fr); gap: 2.2rem; }
+  .stack-group h4{
+    font-family: var(--font-mono); font-size:.72rem; letter-spacing:.1em; text-transform:uppercase;
+    color: var(--muted-2); margin-bottom: 1rem; font-weight: 500;
+  }
+  .pills{ display:flex; flex-wrap:wrap; gap:.5rem; }
+  .pill{
+    font-family: var(--font-mono); font-size:.78rem; padding:.4rem .75rem;
+    border-radius: 8px; border: 1px solid var(--line); color: var(--paper-text);
+    transition: border-color .2s ease, color .2s ease;
+  }
+  .pill:hover{ border-color: var(--gold); color: var(--gold); }
+
+  /* ---------- education ---------- */
+  .edu-card{
+    background: var(--paper); color: var(--ink-text); border-radius: 16px;
+    padding: 2.4rem; display:grid; grid-template-columns: 1.1fr 1fr; gap: 2.5rem; align-items:start;
+  }
+  .edu-card h3{ font-size: 1.5rem; color: var(--ink-text); }
+  .edu-card .meta{ margin-top:.5rem; font-family: var(--font-mono); font-size:.85rem; color: var(--muted-2); }
+  .edu-card .gpa{ margin-top: 1.2rem; font-family: var(--font-mono); font-size:.78rem; color: #8A6422; background: var(--gold-soft); display:inline-block; padding:.3rem .65rem; border-radius: 6px; }
+  .edu-card .pills .pill{ border-color: var(--line-paper); color: #4B5260; }
+  .edu-card .pills .pill:hover{ border-color: var(--gold); color: #8A6422; }
+  .coursework-label{ font-family: var(--font-mono); font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color: var(--muted-2); margin-bottom: .9rem; }
+
+  /* ---------- footer ---------- */
+  footer{
+    position: relative; padding: 6.5rem 0 2.5rem; margin-top: 3rem; overflow:hidden;
+    background: var(--ink-2);
+  }
+  footer::before{
+    content:""; position:absolute; inset:0;
+    background:
+      radial-gradient(60% 50% at 15% 20%, rgba(92,132,166,0.22), transparent 70%),
+      radial-gradient(60% 50% at 85% 30%, rgba(201,154,75,0.2), transparent 70%);
+    pointer-events:none;
+  }
+  footer .wrap{ position:relative; }
+  footer .section-head{ text-align:center; margin: 0 auto 3rem; }
+  footer .section-head p{ margin-left:auto; margin-right:auto; }
+  .contact-grid{
+    display:grid; grid-template-columns: repeat(2, minmax(220px,1fr)); gap: 1rem 2rem;
+    max-width: 620px; margin: 0 auto;
+  }
+  .contact-row{
+    display:flex; justify-content:space-between; align-items:baseline; gap:1rem;
+    padding: .9rem 0; border-bottom: 1px solid var(--line);
+  }
+  .contact-row .label{ font-family: var(--font-mono); font-size:.72rem; letter-spacing:.08em; color: var(--muted-2); text-transform:uppercase; }
+  .contact-row a{ font-family: var(--font-mono); font-size:.88rem; color: var(--paper-text); transition: color .2s ease; }
+  .contact-row a:hover{ color: var(--gold); }
+
+  .locations{ display:flex; gap: 1.6rem; justify-content:center; margin-top: 3rem; flex-wrap:wrap; }
+  .loc{ display:flex; align-items:center; gap:.5rem; font-family: var(--font-mono); font-size:.78rem; color: var(--muted); }
+  .loc .dot{ width:7px; height:7px; border-radius:50%; }
+  .loc.mke .dot{ background: var(--steel); }
+  .loc.kwi .dot{ background: var(--gold); }
+
+  .bottom-bar{
+    margin-top: 4rem; text-align:center; font-family: var(--font-mono); font-size:.72rem;
+    color: var(--muted-2); letter-spacing:.03em;
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 860px){
+    .stack-grid{ grid-template-columns: repeat(2, 1fr); }
+    .edu-card{ grid-template-columns: 1fr; }
+    .contact-grid{ grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px){
+    .nav-links{ display:none; }
+    section{ padding: 4.5rem 0; }
+    .stack-grid{ grid-template-columns: 1fr 1fr; gap: 1.8rem; }
+    .edu-card{ padding: 1.6rem; }
+    .contact-row{ flex-direction:column; align-items:flex-start; gap:.2rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    .merge-graph path, .merge-graph circle, .project-item{
+      animation:none !important; transition:none !important;
+      stroke-dashoffset:0 !important; opacity:1 !important; transform:none !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a href="#top" class="brand">
+    <svg class="brand-mark" viewBox="0 0 18 14"><circle cx="5" cy="7" r="5" fill="var(--steel)" opacity="0.85"/><circle cx="13" cy="7" r="5" fill="var(--gold)" opacity="0.85"/></svg>
+    ABDULLAH AMER
+  </a>
+  <div class="nav-links">
+    <a href="#work">Work</a>
+    <a href="#stack">Stack</a>
+    <a href="#education">Education</a>
+    <a href="#contact" class="nav-cta">Contact</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <p class="eyebrow">Computer Science · Class of 2026</p>
+  <h1>Abdullah Amer</h1>
+  <p class="tagline">I build full-stack apps and APIs that connect data to people — from Milwaukee to Kuwait City.</p>
+  <div class="hero-actions">
+    <a href="#work" class="btn-primary">See the work</a>
+    <a href="mailto:amja2004@hotmail.com" class="btn-ghost">Email me</a>
+  </div>
+
+  <svg class="merge-graph" viewBox="0 0 600 190" aria-hidden="true">
+    <path class="p-steel" d="M60,30 C150,30 220,115 300,120"/>
+    <path class="p-gold" d="M540,30 C450,30 380,115 300,120"/>
+    <path class="p-trunk" d="M300,120 L300,168"/>
+    <circle class="c-steel" cx="60" cy="30" r="5" fill="var(--steel)"/>
+    <circle class="c-gold" cx="540" cy="30" r="5" fill="var(--gold)"/>
+    <circle class="c-merge" cx="300" cy="120" r="6" fill="var(--ink)" stroke="var(--muted)" stroke-width="1.5"/>
+    <text x="60" y="16" text-anchor="middle" fill="var(--steel)">milwaukee</text>
+    <text x="540" y="16" text-anchor="middle" fill="var(--gold)">kuwait-city</text>
+  </svg>
+
+  <div class="coords">
+    <span><span class="dot-gold"></span>29.3759°N, 47.9774°E — Kuwait City</span>
+    <span><span class="dot-steel"></span>43.0389°N, 87.9065°W — Milwaukee</span>
+  </div>
+</header>
+
+<section class="bio">
+  <div class="wrap">
+    <p>Computer science graduate from the <em>University of Wisconsin–Milwaukee</em>, finishing in December 2026. I like programs that touch a real database — schemas, queries, the plumbing that makes an app trustworthy — and I've spent the last few years building that plumbing for e-commerce, currency conversion, and library systems alike. Looking for an entry-level software engineering role in the U.S. or the Gulf.</p>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Selected Work</p>
+      <h2>Things I've shipped</h2>
+      <p>Four projects, four different problems — same habit of starting with the data model.</p>
+    </div>
+
+    <div class="timeline">
+      <div class="project-item">
+        <div class="node"></div>
+        <div class="card">
+          <div class="tags"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">MySQL</span></div>
+          <h3>E-Commerce Application</h3>
+          <ul>
+            <li>Built a full e-commerce app with a React frontend and a Node.js backend.</li>
+            <li>Designed a MySQL schema for secure user accounts and product inventory.</li>
+            <li>Connected client and server with RESTful APIs.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="project-item">
+        <div class="node"></div>
+        <div class="card">
+          <div class="tags"><span class="tag steel">Python</span><span class="tag steel">Git</span></div>
+          <h3>Task Management System</h3>
+          <ul>
+            <li>Built a desktop app that automates daily task scheduling.</li>
+            <li>Cut user time-tracking effort by 25%.</li>
+            <li>Wrote unit tests that caught 95% of bugs before release.</li>
+            <li>Kept the codebase modular and version-controlled with Git.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="project-item">
+        <div class="node"></div>
+        <div class="card">
+          <div class="tags"><span class="tag">Java</span><span class="tag">Spring Boot</span><span class="tag">Spring Security</span><span class="tag">H2</span></div>
+          <h3>Currency Converter API</h3>
+          <ul>
+            <li>Built a RESTful API on Spring Boot for real-time currency conversion.</li>
+            <li>Pulled live rates from a public exchange API via RestTemplate.</li>
+            <li>Secured endpoints with API-key authentication using Spring Security.</li>
+            <li>Stored conversion history in an H2 in-memory database.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="project-item">
+        <div class="node"></div>
+        <div class="card">
+          <div class="tags"><span class="tag steel">Python</span><span class="tag steel">Flask</span><span class="tag steel">MySQL</span><span class="tag steel">SQL</span></div>
+          <h3>Library Management System</h3>
+          <ul>
+            <li>Co-built a full-stack library system with a five-person team.</li>
+            <li>Modeled the database with ER diagrams, views, and triggers.</li>
+            <li>Designed schemas for inventory, users, and borrowing history.</li>
+            <li>Coordinated the build with Trello and Git workflows.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <a class="more-link" href="https://github.com/AbdullahAmerrr" target="_blank" rel="noopener">More on GitHub →</a>
+  </div>
+</section>
+
+<section id="stack">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Toolbox</p>
+      <h2>What I work with</h2>
+    </div>
+    <div class="stack-grid">
+      <div class="stack-group">
+        <h4>Languages</h4>
+        <div class="pills">
+          <span class="pill">Python</span><span class="pill">Java</span><span class="pill">C++</span>
+          <span class="pill">SQL</span><span class="pill">JavaScript</span><span class="pill">HTML/CSS</span>
+        </div>
+      </div>
+      <div class="stack-group">
+        <h4>Frameworks</h4>
+        <div class="pills">
+          <span class="pill">React</span><span class="pill">Node.js</span><span class="pill">Django</span><span class="pill">Bootstrap</span>
+        </div>
+      </div>
+      <div class="stack-group">
+        <h4>Databases &amp; Tools</h4>
+        <div class="pills">
+          <span class="pill">MySQL</span><span class="pill">PostgreSQL</span><span class="pill">Git</span>
+          <span class="pill">GitHub</span><span class="pill">Docker</span>
+        </div>
+      </div>
+      <div class="stack-group">
+        <h4>Core Competencies</h4>
+        <div class="pills">
+          <span class="pill">Agile</span><span class="pill">RESTful APIs</span><span class="pill">OOP</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Education</p>
+      <h2>Where it started</h2>
+    </div>
+    <div class="edu-card">
+      <div>
+        <h3>University of Wisconsin–Milwaukee</h3>
+        <p class="meta">B.S. Computer Science · Expected December 2026</p>
+        <span class="gpa">GPA 2.9 / 4.0</span>
+      </div>
+      <div>
+        <p class="coursework-label">Relevant Coursework</p>
+        <div class="pills">
+          <span class="pill">Data Structures &amp; Algorithms</span>
+          <span class="pill">Software Engineering</span>
+          <span class="pill">Database Systems</span>
+          <span class="pill">Operating Systems</span>
+          <span class="pill">Object-Oriented Programming</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Get In Touch</p>
+      <h2>Let's build something</h2>
+      <p>Open to entry-level software engineering roles in the U.S. and the Gulf.</p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-row"><span class="label">Email</span><a href="mailto:amja2004@hotmail.com">amja2004@hotmail.com</a></div>
+      <div class="contact-row"><span class="label">Phone (US)</span><a href="tel:+14147791875">(414) 779-1875</a></div>
+      <div class="contact-row"><span class="label">Phone (KW)</span><a href="tel:+96598001199">+965 9800 1199</a></div>
+      <div class="contact-row"><span class="label">LinkedIn</span><a href="https://linkedin.com/in/AbdullahAmer" target="_blank" rel="noopener">/in/AbdullahAmer</a></div>
+      <div class="contact-row"><span class="label">GitHub</span><a href="https://github.com/AbdullahAmerrr" target="_blank" rel="noopener">/AbdullahAmerrr</a></div>
+    </div>
+
+    <div class="locations">
+      <span class="loc mke"><span class="dot"></span>Milwaukee, WI, USA</span>
+      <span class="loc kwi"><span class="dot"></span>Kuwait City, Salwa</span>
+    </div>
+
+    <p class="bottom-bar">© 2026 Abdullah Amer</p>
+  </div>
+</footer>
+
+<script>
+  // nav background on scroll
+  const nav = document.getElementById('nav');
+  const onScroll = () => { nav.classList.toggle('scrolled', window.scrollY > 30); };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // reveal project cards on scroll
+  const items = document.querySelectorAll('.project-item');
+  if ('IntersectionObserver' in window){
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in-view'); io.unobserve(e.target); } });
+    }, { threshold: 0.2 });
+    items.forEach(i => io.observe(i));
+  } else {
+    items.forEach(i => i.classList.add('in-view'));
+  }
+</script>
+
+</body>
+</html>
